@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件脱敏服务</title>
+    <style>
+        /* 全局样式和全屏布局 */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%; /* 确保body和html占据整个视口 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        /* 主容器，使用Flexbox实现内容居中和底部对齐 */
+        .main-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding-bottom: 50px; /* 留出底部空间给footer */
+            box-sizing: border-box; /* 确保padding不影响高度计算 */
+        }
+
+        /* 卡片容器 */
+        .container {
+            background-color: #ffffff;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* 标题和副标题 */
+        h1 {
+            color: #222;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        /* 文件上传按钮样式 */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .file-input-wrapper input[type="file"] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .btn-upload {
+            border: 2px solid #aaa;
+            color: #555;
+            background-color: #eee;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn-upload:hover {
+            background-color: #ddd;
+            color: #333;
+        }
+
+        /* 提交按钮样式 */
+        .btn-submit {
+            background-color: #444;
+            color: #ffffff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background-color: #666;
+            transform: translateY(-2px);
+        }
+
+        /* 底部信息，固定在底部 */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.9em;
+            color: #999;
+            background-color: #ffffff;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="container">
+        <h1>敏感信息脱敏服务</h1>
+        <p>请上传一个 Word (.docx) 文件进行脱敏。</p>
+        
+        <form action="/anonymize_docx/" method="post" enctype="multipart/form-data">
+            <div class="file-input-wrapper">
+                <input type="file" name="file" id="file-upload" accept=".docx" required onchange="updateFileName()">
+                <label for="file-upload" class="btn-upload">选择文件</label>
+                <span id="file-name" style="margin-left: 10px; color: #666;">未选择文件</span>
+            </div>
+            <br>
+            <button type="submit" class="btn-submit">开始脱敏</button>
+        </form>
+    </div>
+</div>
+
+<div class="footer">
+    <p>@Tars 2025.9.22</p>
+</div>
+
+<script>
+    function updateFileName() {
+        const fileInput = document.getElementById('file-upload');
+        const fileNameSpan = document.getElementById('file-name');
+        if (fileInput.files.length > 0) {
+            fileNameSpan.textContent = fileInput.files[0].name;
+        } else {
+            fileNameSpan.textContent = '未选择文件';
+        }
+    }
+</script>
+
+</body>
+</html>
